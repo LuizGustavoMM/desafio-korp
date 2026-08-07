@@ -11,12 +11,15 @@ COPY main.go ./
 RUN CGO_ENABLED=0 GOOS=linux go build -o /http-server-projeto-korp main.go
 
 # Execução
-FROM gcr.io/distroless/static-debian12
+FROM alpine:3.24
+
+RUN apk add --no-cache curl
 
 COPY --from=builder /http-server-projeto-korp /http-server-projeto-korp
 
 EXPOSE 8080
 
+RUN adduser -D -H nonroot
 USER nonroot:nonroot
 
 ENTRYPOINT ["/http-server-projeto-korp"]

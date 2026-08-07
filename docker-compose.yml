@@ -4,8 +4,27 @@ services:
       context: ./http-server-projeto-korp
       dockerfile: Dockerfile
     container_name: http-server-projeto-korp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 3s
+      timeout: 10s
+      retries: 3
     networks:
       - korp-net
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.30-alpine
+    container_name: nginx
+    networks:
+      - korp-net
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d/
+    depends_on:
+      http-server-projeto-korp:
+        condition: service_healthy
     restart: unless-stopped
 
 networks:
