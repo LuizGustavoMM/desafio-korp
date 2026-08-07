@@ -1,0 +1,13 @@
+services:
+  http-server-projeto-korp:
+    build:
+      context: ./http-server-projeto-korp
+      dockerfile: Dockerfile
+    container_name: http-server-projeto-korp
+    networks:
+      - korp-net
+    restart: unless-stopped
+
+networks:
+  korp-net:
+    driver: bridge
