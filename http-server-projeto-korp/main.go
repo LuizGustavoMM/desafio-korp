@@ -31,8 +31,14 @@ func projetoKorpHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("OK"))
+}
+
 func main() {
 	http.HandleFunc("/projeto-korp", projetoKorpHandler)
+	http.HandleFunc("/health", healthHandler)
 
 	log.Println("servidor http-server-projeto-korp escutando na porta 8080")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
